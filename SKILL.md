@@ -3,13 +3,15 @@ name: corporate-spend-management-playbook
 description: >-
   Build a free Corporate Spend Management module on Semantius. Use for
   requests to build a Corporate Spend Management, spend control, corporate
-  card or vendor bill system, in any wording. Typical entities: GL Account,
-  Expense, Department, Employee, Expense Category, Approval, Card Transaction,
-  Company Card, Accounting Export, Reimbursement, Receipt, Approval Rule,
-  Policy Rule, Spend Policy, Vendor, Expense Report, Approval Rule Step, Bill,
-  Bill Line, Mileage Claim, Mileage Rate, Coding Rule, Cost Split. Agent-first
-  system of record: entities, relationships, roles, permissions, rules and
-  business logic, from a data model driven by metadata.
+  card or vendor bill system, in any wording. Typical entities: Approvals,
+  Employees, Card Transactions, Cards, Departments, Expense Categories,
+  Reimbursements, Bank Accounts, Expense Reports, Expenses, Vendors, Expense
+  Policies, Policy Rules, Bill Lines, Bills, GL Accounts, Bill Payments, Bill
+  Payment Lines, Vendor Bank Accounts, Budget Lines, Budgets, Purchase Order
+  Lines, Purchase Orders, Purchase Request Lines, Purchase Requests, Mileage
+  Rates, Approval Rule Steps, Approval Rules. Agent-first system of record:
+  entities, relationships, roles, permissions, rules and business logic, from
+  a data model driven by metadata.
 ---
 
 # Corporate Spend Management Playbook
@@ -29,41 +31,50 @@ against the user's instance.
 
 **Core:**
 
-- Accounting codes. Entities: GL Account.
-- Expense claims. Entities: Expense, Department, Employee, Expense Category.
-- Spend approvals. Entities: Approval.
-- Company cards. Entities: Card Transaction, Company Card.
-- Accounting export. Entities: Accounting Export, GL Account.
-- Employee reimbursements. Entities: Reimbursement.
-- Receipt collection and matching. Entities: Receipt.
-- Approval rules. Entities: Approval Rule, Approval.
+- Approvals. Entities: Approvals, Employees.
+- Corporate cards. Entities: Card Transactions, Cards, Departments,
+  Employees, Expense Categories.
+- Expense reimbursement. Entities: Reimbursements, Bank Accounts,
+  Departments, Employees, Expense Categories, Expense Reports, Expenses.
+  Enums: Payment Method.
+- Vendors. Entities: Vendors. Enums: Payment Term, Vendor Category.
 
 **Common:**
 
-- Spending policies. Entities: Policy Rule, Spend Policy.
-- Vendor directory. Entities: Vendor. Enums: Payment Term, Vendor Category.
-- Expense reports. Entities: Expense Report.
-- Multi-step approvals. Entities: Approval, Approval Rule, Approval Rule
-  Step.
-- Vendor bills. Entities: Bill, Bill Line, Vendor. Enums: Payment Term.
-- Mileage claims. Entities: Mileage Claim, Mileage Rate.
-- Automatic coding rules. Entities: Coding Rule, GL Account, Vendor.
-- Cost splitting. Entities: Cost Split.
+- Expense policies. Entities: Expense Policies, Policy Rules, Expense
+  Categories, Expenses.
+- Vendor bills. Entities: Bill Lines, Bills, Departments, GL Accounts,
+  Vendors. Enums: Payment Term.
+- Accounting codes. Entities: GL Accounts, Card Transactions, Departments,
+  Expense Categories, Expenses.
+- Bill payments. Entities: Bill Payments, Bank Accounts, Bill Payment Lines,
+  Bills, Vendor Bank Accounts, Vendors. Enums: Payment Method.
+- Budgets. Entities: Budget Lines, Budgets, Bill Lines, Bills, Card
+  Transactions, Departments, Expense Categories, Expenses, GL Accounts,
+  Purchase Order Lines, Purchase Orders.
+- Purchase requests. Entities: Purchase Request Lines, Purchase Requests,
+  Departments, Employees, Expense Categories, Vendors. Enums: Unit of Measure.
+- Mileage reimbursement. Entities: Mileage Rates, Employees, Expenses.
+- Approval rules. Entities: Approval Rule Steps, Approval Rules, Approvals,
+  Departments, Employees.
 
 **Also available:**
 
-- Card statement reconciliation. Entities: Card Statement, Card Transaction,
-  Company Card.
-- Vendor payments. Entities: Vendor Payment, Bill, Vendor. Enums: Payment
-  Method.
-- Card requests. Entities: Card Request, Company Card.
-- Spend by location. Entities: Location.
-- Payment runs. Entities: Payment Run, Bill, Vendor, Vendor Bank Account,
-  Vendor Payment. Enums: Payment Method.
-- Purchase requests. Entities: Purchase Request, Purchase Request Line,
-  Vendor. Enums: Unit of Measure.
-- Vendor tax forms. Entities: Vendor Tax Form, Vendor.
-- Foreign currency spend. Entities: Currency, Exchange Rate.
+- Accounting export. Entities: Accounting Exports, Expenses, GL Accounts.
+- Purchase orders. Entities: Purchase Order Lines, Purchase Orders,
+  Departments, Purchase Requests, Vendors. Enums: Payment Term, Unit of
+  Measure.
+- Receipt matching. Entities: Receipts, Card Transactions, Expenses.
+- Expense splits. Entities: Expense Splits, Card Transactions, Departments,
+  Expense Categories, Expenses.
+- Card statement reconciliation. Entities: Card Statements, Card
+  Transactions, Cards.
+- Spend limits. Entities: Spend Limits, Card Transactions, Employees,
+  Expenses.
+- Vendor contracts. Entities: Vendor Contracts, Employees, Vendors. Enums:
+  Contract Type.
+- Vendor tax forms. Entities: Vendor Tax Forms, Vendors. Enums: Tax
+  Classification.
 
 **On request:**
 
@@ -72,43 +83,71 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Shared spending limits. Entities: Card Transaction, Company Card, Spend
-  Limit.
-- Budgets. Entities: Budget.
-- Spend by project. Entities: Project.
-- Expense attendees. Entities: Expense Attendee.
-- Policy violations. Entities: Policy Rule, Policy Violation, Spend
-  Policy.
-- Several legal entities. Entities: Legal Entity.
-- Purchase orders. Entities: Purchase Order, Purchase Order Line, Vendor.
-- Recurring bills. Entities: Bill, Recurring Bill, Vendor.
-- Spend by cost center. Entities: Cost Center.
-- Vendor credits. Entities: Bill, Vendor, Vendor Credit.
-- Approval stand-ins. Entities: Approval, Approval Delegation.
-- Employee repayments. Entities: Card Transaction, Company Card, Employee
-  Repayment.
-- Vendor onboarding. Entities: Vendor, Vendor Request.
-- Software subscriptions. Entities: Software Subscription, Vendor.
-- Card disputes. Entities: Card Dispute, Card Transaction, Company Card.
-- Detailed budgets. Entities: Budget, Budget Line.
-- Goods receipts. Entities: Goods Receipt, Goods Receipt Line, Purchase
-  Order, Purchase Order Line, Vendor.
-- Per diem allowances. Entities: Per Diem Claim, Per Diem Rate.
-- Sales and use tax. Entities: Tax Code.
-- Spend programs. Entities: Company Card, Spend Limit, Spend Program.
-- Travel requests. Entities: Travel Request.
-- Trip costs. Entities: Trip.
-- Vendor contacts. Entities: Vendor, Vendor Contact.
-- Vendor contracts. Entities: Vendor, Vendor Contract.
-- Budget changes. Entities: Budget, Budget Change.
-- Cash advances. Entities: Cash Advance.
-- Expense audits. Entities: Expense Audit.
-- Prepaid cost spreading. Entities: Amortization Schedule.
-- Purchase catalog. Entities: Catalog Item, Purchase Request, Purchase
-  Request Line, Vendor.
-- Purchase order changes. Entities: Purchase Order, Purchase Order Change,
-  Purchase Order Line, Vendor.
-- Vendor quotes. Entities: Purchase Request, Vendor, Vendor Quote.
+- Card requests. Entities: Card Requests, Cards, Employees.
+- Spend by project. Entities: Bill Lines, Expenses, Projects.
+- Coding rules. Entities: Coding Rules, Departments, Expense Categories,
+  Expenses, GL Accounts, Vendors.
+- Expense attendees. Entities: Expense Attendees, Expenses.
+- Location coding. Entities: Expenses, Locations.
+- Approval delegation. Entities: Approval Delegations, Approvals,
+  Employees.
+- Policy violations. Entities: Card Transactions, Expense Policies,
+  Expenses, Policy Rules, Policy Violations.
+- Software subscriptions. Entities: Employees, Software Subscriptions,
+  Vendors.
+- Foreign currency spending. Entities: Currencies, Exchange Rates,
+  Expenses.
+- Vendor contacts. Entities: Vendor Contacts, Vendors.
+- Employee repayments. Entities: Card Transactions, Employee Repayments,
+  Employees.
+- Multiple legal entities. Entities: Bills, Expenses, Legal Entities.
+- Receiving. Entities: Goods Receipt Lines, Goods Receipts, Locations,
+  Purchase Order Lines, Purchase Orders.
+- Recurring bills. Entities: Bills, Recurring Bills, Vendors.
+- Vendor onboarding. Entities: Employees, Vendor Requests, Vendors.
+- Travel requests. Entities: Employees, Expenses, Travel Requests.
+- Vendor credits. Entities: Bills, Vendor Credit Applications, Vendor
+  Credits, Vendors.
+- Vendor documents. Entities: Vendor Documents, Vendors.
+- 1099 tax reporting. Entities: 1099 Forms, Bill Payments, Vendor Tax
+  Forms, Vendors.
+- Cost center coding. Entities: Cost Centers, Expenses.
+- Sales and use tax coding. Entities: Bills, Expenses, Tax Codes.
+- Spend programs. Entities: Spend Limits, Spend Programs.
+- Payment runs. Entities: Bill Payments, Bills, Payment Runs.
+- Per diems. Entities: Employees, Expenses, Per Diem Rates.
+- Vendor quotes. Entities: Purchase Requests, Vendor Quotes, Vendors.
+- Merchant restrictions. Entities: Cards, Merchant Categories, Merchant
+  Restrictions, Merchants.
+- Budget changes. Entities: Budget Changes, Budget Lines, Budgets.
+- Card disputes. Entities: Card Disputes, Card Transactions, Cards.
+- Purchase order changes. Entities: Purchase Order Changes, Purchase
+  Orders.
+- Purchasing catalog. Entities: Catalog Items, Purchase Request Lines,
+  Purchase Requests, Vendors.
+- Accruals. Entities: Accruals, GL Accounts, Vendors.
+- Billable expenses. Entities: Customers, Expenses.
+- Prepaid expense amortization. Entities: Amortization Schedules, Bills,
+  GL Accounts.
+- Purchase intake questions. Entities: Intake Answers, Intake Questions,
+  Purchase Requests, Request Forms.
+- Vendor reviews. Entities: Vendor Reviews, Vendors.
+- Expense delegates. Entities: Employees, Expense Delegates.
+- Missing receipt affidavits. Entities: Employees, Expenses, Missing
+  Receipt Affidavits.
+- Shared spend limits. Entities: Employees, Spend Limit Members, Spend
+  Limits.
+- Expense audits. Entities: Expense Audits, Expense Reports, Expenses.
+- Cash advances. Entities: Cash Advances, Employees, Expense Reports,
+  Expenses.
+- Catalog bundles. Entities: Catalog Bundle Items, Catalog Bundles,
+  Catalog Items.
+- Healthcare provider spending. Entities: Expense Attendees, Expenses,
+  Healthcare Providers.
+- Mileage trips. Entities: Employees, Expenses, Mileage Rates, Mileage
+  Trips.
+- Per diem claims. Entities: Employees, Expense Reports, Per Diem Claims,
+  Per Diem Rates.
 
 **Related domains:**
 
@@ -117,38 +156,85 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- General ledger accounting (Cost Center, Currency, Department, Exchange
-  Rate, GL Account, Legal Entity, Location, Project, Tax Code, Vendor)
-- Payroll (Cost Center, Currency, Department, Employee, Exchange Rate, GL
-  Account, Legal Entity, Location)
-- Travel booking (Currency, Employee)
-- Strategic sourcing (Vendor)
-- Card issuing and payment processing
-- Human resources (Cost Center, Department, Employee, GL Account, Legal
-  Entity, Location)
-- Software asset management (Employee, Vendor)
-- Financial planning (Cost Center, Currency, Department, Exchange Rate, GL
-  Account)
-- Contract management (Vendor)
-- Tax filing (Tax Code)
-- Inventory management (GL Account, Location, Vendor)
-- Customer invoicing
+- General Ledger Accounting (Bank Accounts, Cost Centers, Currencies,
+  Customers, Departments, Exchange Rates, GL Accounts, Legal Entities,
+  Projects, Tax Codes, Vendors)
+- Human Resources and Payroll (Bank Accounts, Cost Centers, Currencies,
+  Departments, Employees, Exchange Rates, GL Accounts, Legal Entities,
+  Locations)
+- Travel Booking (Employees)
+- Card Issuing and Banking (Bank Accounts)
+- Strategic Sourcing (Vendors)
+- Contract Lifecycle Management (Vendors)
+- Inventory Management (Employees, Locations, Vendors)
+- Financial Planning (Cost Centers, Departments, GL Accounts, Legal
+  Entities)
+- Accounts Receivable (Customers)
+- Treasury Management
 
-Similar products: BILL Spend & Expense, Brex, Expensify, Paylocity for
-Finance, Ramp, Procurify, Navan.
+Similar products: Airbase by Paylocity, BILL Spend & Expense, Brex,
+Expensify, Procurify, Ramp.
 
 **Notes (modeling facts the build applies):**
 
-- Expense records the date it was submitted (tax rules for untaxed
-  reimbursement, state reimbursement laws).
-- Expense records the people at a meal or the receiver of a gift, with their
-  business relationship (tax rules for proving expenses).
-- Vendor Payment records the tax withheld when the vendor's taxpayer number
-  is missing or wrong (backup withholding).
-- Vendor records the result of its last sanctions check (US sanctions
-  rules).
-- Bill, Expense and Card Transaction record the sales tax charged and the
-  state where the purchase is used (state use tax laws).
+- Expense belongs to an Expense Report, which the employee submits for
+  approval and which a Reimbursement pays.
+- Expense records the place and, for a meal or gift, the people who
+  benefited and their business relationship (tax law).
+- Card Transaction records the sales tax charged (state use tax law).
+- Vendor records the date and result of the sanctions check (sanctions law).
+- Bill Payment records the tax withheld (backup withholding law).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Card transaction feed (Card Transactions, Cards): Bring in every card
+  charge from the bank or card company as it happens.
+- Accounting system sync (Bills, Card Transactions, Expenses, GL Accounts,
+  Vendors): Send approved and coded spending to the accounting system and
+  bring back accounts and vendors.
+- Receipt reading (Card Transactions, Expenses): Read merchant, date and
+  amount from a photographed or emailed receipt and match it to the charge.
+- Bill reading (Bill Lines, Bills): Read vendor, amounts, lines and due
+  date from a bill that arrives by email or upload.
+- Reimbursement payout (Reimbursements): Send approved reimbursements to
+  employees' bank accounts.
+- Bill payment sending (Bill Payments): Send approved payments to vendors
+  by ACH, check, card or wire.
+- Card issuing and control (Cards, Spend Limits): Create a physical or
+  virtual card at the issuer and enforce its limit when it is used.
+- Employee sync from the HR system (Departments, Employees): Bring in new,
+  changed and departed employees from the HR system.
+- Mileage distance calculation (Expenses, Mileage Rates): Work out the
+  miles of a drive from a map or the phone's location.
+- 1099 electronic filing (Bill Payments, Vendor Tax Forms, Vendors): File
+  1099 forms with the IRS and send copies to vendors at year end.
+- Exchange rate import (Exchange Rates): Fetch the daily exchange rates
+  from a rate service.
+- Vendor self-service portal (Vendor Bank Accounts, Vendor Tax Forms,
+  Vendors): Let vendors enter their bank details and tax form and see their
+  payments, without an account in this system.
+- Taxpayer ID check (Vendors): Check a vendor's name and taxpayer ID with
+  the IRS matching service.
+- Travel booking import (Expenses, Travel Requests): Bring in booked trips
+  and their costs from a travel booking system.
+- Receipts from merchants (Merchants, Receipts): Fetch receipts directly
+  from merchants and mailboxes, such as ride, food delivery or online store
+  accounts.
+- Contract reading (Vendor Contracts): Read dates, value and terms from an
+  uploaded contract file.
+- Ordering from supplier websites (Purchase Request Lines, Purchase
+  Requests): Let the requester fill a cart on a supplier's website and bring
+  it back as a request.
+- Software price benchmarks (Software Subscriptions, Vendor Contracts):
+  Compare the price paid for software with what other companies pay.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -222,19 +308,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Shared spending limits, Budgets, Spend by project, Expense attendees,
-   Policy violations and 26 more. Just ask if you want to see the full
-   list." This is information, not a question.
+   Card requests, Spend by project, Coding rules, Expense attendees,
+   Location coding and 39 more. Just ask if you want to see the full list."
+   This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Spending policies, Vendor
-   directory, Expense reports, Multi-step approvals, Vendor bills, Mileage
-   claims, Automatic coding rules, Cost splitting), and apply any feature
-   choices already named in the request. Also available features (Card
-   statement reconciliation, Vendor payments, Card requests, Spend by
-   location, Payment runs, Purchase requests, Vendor tax forms, Foreign
-   currency spend) are included only when the request or questionnaire
-   chooses them.
+   core features and the common features (Expense policies, Vendor bills,
+   Accounting codes, Bill payments, Budgets, Purchase requests, Mileage
+   reimbursement, Approval rules), and apply any feature choices already
+   named in the request. Also available features (Accounting export,
+   Purchase orders, Receipt matching, Expense splits, Card statement
+   reconciliation, Spend limits, Vendor contracts, Vendor tax forms) are
+   included only when the request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -269,3 +354,21 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write
+   `corporate-spend-management-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.

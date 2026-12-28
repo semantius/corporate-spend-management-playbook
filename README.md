@@ -1,8 +1,8 @@
 # Corporate Spend Management Playbook
 
 Free Corporate Spend Management playbook skill: give it to Meta Muse, Grok
-Bot or Claude Code and your agent builds it for you: GL Account, Expense,
-Department, Employee, and more.
+Bot or Claude Code and your agent builds it for you: Approvals, Employees,
+Card Transactions, Cards, and more.
 
 Give every team a card, a budget, and clear rules, then see and control
 company spend in real time. Your agent builds it as a module on
@@ -14,21 +14,21 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Corporate Spend Management module. The common setup includes
-Accounting codes, Expense claims, Spend approvals, Company cards, Accounting
-export, Employee reimbursements, Receipt collection and matching, Approval
-rules, Spending policies, Vendor directory, Expense reports, Multi-step
-approvals, Vendor bills, Mileage claims, Automatic coding rules, Cost
-splitting.
+Approvals, Corporate cards, Expense reimbursement, Vendors, Expense
+policies, Vendor bills, Accounting codes, Bill payments, Budgets, Purchase
+requests, Mileage reimbursement, Approval rules.
 
-Common setup entities: GL Account, Expense, Department, Employee, Expense
-Category, Approval, Card Transaction, Company Card, Accounting Export,
-Reimbursement, Receipt, Approval Rule, Policy Rule, Spend Policy, Vendor,
-Expense Report, Approval Rule Step, Bill, Bill Line, Mileage Claim, Mileage
-Rate, Coding Rule, Cost Split.
+Common setup entities: Approvals, Employees, Card Transactions, Cards,
+Departments, Expense Categories, Reimbursements, Bank Accounts, Expense
+Reports, Expenses, Vendors, Expense Policies, Policy Rules, Bill Lines,
+Bills, GL Accounts, Bill Payments, Bill Payment Lines, Vendor Bank Accounts,
+Budget Lines, Budgets, Purchase Order Lines, Purchase Orders, Purchase
+Request Lines, Purchase Requests, Mileage Rates, Approval Rule Steps,
+Approval Rules.
 
-Also available in the questionnaire: Card statement reconciliation, Vendor
-payments, Card requests, Spend by location, Payment runs, Purchase requests,
-Vendor tax forms, Foreign currency spend.
+Also available in the questionnaire: Accounting export, Purchase orders,
+Receipt matching, Expense splits, Card statement reconciliation, Spend
+limits, Vendor contracts, Vendor tax forms.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

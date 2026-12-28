@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Corporate Spend Management";
 const MODULE_SLUG = "corporate-spend-management";
-const KEY_ENTITIES: string[] = ["GL Account","Expense","Department","Employee","Expense Category","Approval","Card Transaction","Company Card","Accounting Export","Reimbursement","Receipt","Approval Rule","Policy Rule","Spend Policy","Vendor","Expense Report","Approval Rule Step","Bill","Bill Line","Mileage Claim","Mileage Rate","Coding Rule","Cost Split","Card Statement","Vendor Payment","Card Request","Location","Payment Run","Vendor Bank Account","Purchase Request","Purchase Request Line","Vendor Tax Form","Currency","Exchange Rate"];
+const KEY_ENTITIES: string[] = ["Approvals","Employees","Card Transactions","Cards","Departments","Expense Categories","Reimbursements","Bank Accounts","Expense Reports","Expenses","Vendors","Expense Policies","Policy Rules","Bill Lines","Bills","GL Accounts","Bill Payments","Bill Payment Lines","Vendor Bank Accounts","Budget Lines","Budgets","Purchase Order Lines","Purchase Orders","Purchase Request Lines","Purchase Requests","Mileage Rates","Approval Rule Steps","Approval Rules","Accounting Exports","Receipts","Expense Splits","Card Statements","Spend Limits","Vendor Contracts","Vendor Tax Forms"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {
