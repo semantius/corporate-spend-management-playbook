@@ -1,17 +1,17 @@
 ---
 name: corporate-spend-management-playbook
 description: >-
-  Build a free Corporate Spend Management module on Semantius. Use for
-  requests to build a Corporate Spend Management, spend control, corporate
-  card or vendor bill system, in any wording. Typical entities: Approvals,
-  Employees, Card Transactions, Cards, Departments, Expense Categories,
-  Reimbursements, Bank Accounts, Expense Reports, Expenses, Vendors, Expense
-  Policies, Policy Rules, Bill Lines, Bills, GL Accounts, Bill Payments, Bill
-  Payment Lines, Vendor Bank Accounts, Budget Lines, Budgets, Purchase Order
-  Lines, Purchase Orders, Purchase Request Lines, Purchase Requests, Mileage
-  Rates, Approval Rule Steps, Approval Rules. Agent-first system of record:
-  entities, relationships, roles, permissions, rules and business logic, from
-  a data model driven by metadata.
+  Build a free Corporate Spend Management module on Semantius. Also use for
+  requests to build spend control, corporate card or vendor bill systems, in
+  any wording. Typical entities: Approvals, Employees, Card Transactions,
+  Cards, Departments, Expense Categories, Reimbursements, Bank Accounts,
+  Expense Reports, Expenses, Vendors, Expense Policies, Policy Rules, Bill
+  Lines, Bills, GL Accounts, Bill Payments, Bill Payment Lines, Vendor Bank
+  Accounts, Budget Lines, Budgets, Purchase Order Lines, Purchase Orders,
+  Purchase Request Lines, Purchase Requests, Mileage Rates, Approval Rule
+  Steps, Approval Rules. Agent-first system of record: entities,
+  relationships, roles, permissions, rules and business logic, from a data
+  model driven by metadata.
 ---
 
 # Corporate Spend Management Playbook
@@ -31,49 +31,73 @@ against the user's instance.
 
 **Core:**
 
-- Approvals. Entities: Approvals, Employees.
-- Corporate cards. Entities: Card Transactions, Cards, Departments,
-  Employees, Expense Categories.
-- Expense reimbursement. Entities: Reimbursements, Bank Accounts,
+- Approvals. Record who approved or rejected each expense, purchase or bill,
+  and when. Entities: Approvals, Employees.
+- Corporate cards. Keep company cards with their holder and limit, and
+  record and explain every charge made on them. Entities: Card Transactions,
+  Cards, Departments, Employees, Expense Categories.
+- Expense reimbursement. Pay employees back for approved expenses and record
+  when, how and how much was paid. Entities: Reimbursements, Bank Accounts,
   Departments, Employees, Expense Categories, Expense Reports, Expenses.
   Enums: Payment Method.
-- Vendors. Entities: Vendors. Enums: Payment Term, Vendor Category.
+- Vendors. Keep one record of every company or person the company buys from,
+  with address, terms and status. Entities: Vendors. Enums: Payment Term,
+  Vendor Category.
 
 **Common:**
 
-- Expense policies. Entities: Expense Policies, Policy Rules, Expense
-  Categories, Expenses.
-- Vendor bills. Entities: Bill Lines, Bills, Departments, GL Accounts,
-  Vendors. Enums: Payment Term.
-- Accounting codes. Entities: GL Accounts, Card Transactions, Departments,
+- Expense policies. Set what employees may spend, by category and amount,
+  and when a receipt is needed. Entities: Expense Policies, Policy Rules,
   Expense Categories, Expenses.
-- Bill payments. Entities: Bill Payments, Bank Accounts, Bill Payment Lines,
-  Bills, Vendor Bank Accounts, Vendors. Enums: Payment Method.
-- Budgets. Entities: Budget Lines, Budgets, Bill Lines, Bills, Card
-  Transactions, Departments, Expense Categories, Expenses, GL Accounts,
-  Purchase Order Lines, Purchase Orders.
-- Purchase requests. Entities: Purchase Request Lines, Purchase Requests,
-  Departments, Employees, Expense Categories, Vendors. Enums: Unit of Measure.
-- Mileage reimbursement. Entities: Mileage Rates, Employees, Expenses.
-- Approval rules. Entities: Approval Rule Steps, Approval Rules, Approvals,
-  Departments, Employees.
+- Vendor bills. Record vendor bills, code them and get them approved for
+  payment. Entities: Bill Lines, Bills, Departments, GL Accounts, Vendors.
+  Enums: Payment Term.
+- Accounting codes. Assign the ledger account and department to every
+  expense, card charge and bill. Entities: GL Accounts, Card Transactions,
+  Departments, Expense Categories, Expenses.
+- Bill payments. Pay vendors, record method, date and bank account, and
+  which bills each payment covers. Entities: Bill Payments, Bank Accounts,
+  Bill Payment Lines, Bills, Vendor Bank Accounts, Vendors. Enums: Payment
+  Method.
+- Budgets. Plan amounts by department, category and period and compare them
+  with committed and actual spend. Entities: Budget Lines, Budgets, Bill
+  Lines, Bills, Card Transactions, Departments, Expense Categories, Expenses,
+  GL Accounts, Purchase Order Lines, Purchase Orders.
+- Purchase requests. Employees ask to buy something before the money is
+  committed, with items, price, vendor and reason. Entities: Purchase Request
+  Lines, Purchase Requests, Departments, Employees, Expense Categories,
+  Vendors. Enums: Unit of Measure.
+- Mileage reimbursement. Pay employees for driving their own car, by
+  distance and the rate in force on that date. Entities: Mileage Rates,
+  Employees, Expenses.
+- Approval rules. Set once who must approve, in which order, by amount,
+  department or category. Entities: Approval Rule Steps, Approval Rules,
+  Approvals, Departments, Employees.
 
 **Also available:**
 
-- Accounting export. Entities: Accounting Exports, Expenses, GL Accounts.
-- Purchase orders. Entities: Purchase Order Lines, Purchase Orders,
-  Departments, Purchase Requests, Vendors. Enums: Payment Term, Unit of
-  Measure.
-- Receipt matching. Entities: Receipts, Card Transactions, Expenses.
-- Expense splits. Entities: Expense Splits, Card Transactions, Departments,
-  Expense Categories, Expenses.
-- Card statement reconciliation. Entities: Card Statements, Card
-  Transactions, Cards.
-- Spend limits. Entities: Spend Limits, Card Transactions, Employees,
-  Expenses.
-- Vendor contracts. Entities: Vendor Contracts, Employees, Vendors. Enums:
-  Contract Type.
-- Vendor tax forms. Entities: Vendor Tax Forms, Vendors. Enums: Tax
+- Accounting export. Hand approved and coded spending to the accounting
+  system in batches and keep what was sent and accepted. Entities: Accounting
+  Exports, Expenses, GL Accounts.
+- Purchase orders. Send the vendor a numbered order with items, quantities
+  and prices, and track what is still open. Entities: Purchase Order Lines,
+  Purchase Orders, Departments, Purchase Requests, Vendors. Enums: Payment
+  Term, Unit of Measure.
+- Receipt matching. Collect receipts as they come in and match each one to
+  its expense or card charge. Entities: Receipts, Card Transactions, Expenses.
+- Expense splits. Divide one expense or card charge across several
+  categories, departments or projects. Entities: Expense Splits, Card
+  Transactions, Departments, Expense Categories, Expenses.
+- Card statement reconciliation. Match the charges of a period to the card
+  issuer's statement and settle the differences. Entities: Card Statements,
+  Card Transactions, Cards.
+- Spend limits. Give one employee or a small group an approved amount for a
+  purpose and period, and stop or question spending above it. Entities: Spend
+  Limits, Card Transactions, Employees, Expenses.
+- Vendor contracts. Keep vendor contracts with value, term, notice date and
+  owner. Entities: Vendor Contracts, Employees, Vendors. Enums: Contract Type.
+- Vendor tax forms. Collect Form W-9 from vendors and know who needs a Form
+  1099 at year end. Entities: Vendor Tax Forms, Vendors. Enums: Tax
   Classification.
 
 **On request:**
@@ -323,15 +347,15 @@ up front.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
-   List the common features with the entities each holds, say "We recommend
-   including all of these" and ask whether the user wants them all. The
-   reply is "all", "none" or the features the user wants. After the answer,
-   list the also available features the same way, without a recommendation,
-   and ask "Do you want any of these too?" The reply is "none", "all" or the
-   features the user wants. With one feature in a list, ask in the singular.
-   An included feature brings all its entities and enums. A feature that is
-   not included brings none of them. An entity that an included feature also
-   has is still built.
+   List the common features, each with what it does and the entities it
+   holds, say "We recommend including all of these" and ask whether the user
+   wants them all. The reply is "all", "none" or the features the user
+   wants. After the answer, list the also available features the same way,
+   without a recommendation, and ask "Do you want any of these too?" The
+   reply is "none", "all" or the features the user wants. With one feature
+   in a list, ask in the singular. An included feature brings all its
+   entities and enums. A feature that is not included brings none of them.
+   An entity that an included feature also has is still built.
 
    After the questionnaire or the common setup, do not ask a second scope
    question.
